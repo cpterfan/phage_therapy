@@ -1,3 +1,34 @@
+########################################################################
+# Heatmap of bacterial and viral abundance in patient samples
+#
+# Steps:
+# 1. Load abundance tables and select samples and taxa.
+# 2. Filter bacterial and viral profiles separately for each patient:
+#    - Retain sample profiles with >=150 reads across selected taxa.
+#    - Retain taxa with >=10 reads across the retained samples.
+# 3. Combine abundance tables and transform values using log10(TPM + 1).
+# 4. Annotate samples by patient and sample type.
+# 5. Generate the heatmap using ComplexHeatmap.
+#
+# Requirements:
+# - R
+# - tidyverse
+# - ComplexHeatmap
+# - circlize
+#
+# Input files:
+# - soldier_class.tsv
+# - hip_class.tsv
+# Required columns: sample, organism, taxa, raw_count, tpm
+#
+# Before running:
+# - Set data_dir to the directory containing the input files.
+# - Verify that sample identifiers match the assigned figure labels.
+#
+# Output:
+# - Heatmap displayed in the active R graphics device.
+########################################################################
+
 library(tidyverse)
 library(ComplexHeatmap)
 library(circlize)
